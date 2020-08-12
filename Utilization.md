@@ -4,14 +4,13 @@ using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
   * ADD (input range 10, output 20)
     * WIDTH 25: 24 LUTs
     * WIDTH 24: 23 LUTs
-    * WIDTH 26:  LUTs
+    * WIDTH 26: 25 LUTs
   * ADD_CONST
     * LONG=25, SHORT=18
   * MUL (input range 10, output 100)
     * A, B, C @ 25 bits: 
     * A @ 25, B @ 18, C @ 25: 
     * A @ 25, B @ 19, C @ 25: 
-    * A @ 25, B @ 22, C @ 25: 
     * A @ 25, B @ 20, C @ 25: 
     * A @ 26, B @ 18, C @ 25: 
     * A @ 27, B @ 18, C @ 25: 
@@ -19,7 +18,11 @@ using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
     * LONG=25, SHORT=18
 * HardFloat:
   * ADD
-    * EXP=8, WIDTH=24: 
+    * EXP=8, WIDTH=24: 492 LUTs
+    * EXP=8, WIDTH=25: 507 LUTs
+    * EXP=8, WIDTH=23: 506 LUTs
+    * EXP=9, WIDTH=24: 496 LUTs
+    * EXP=7, WIDTH=24: 498 LUTs
   * ADD_CONST
     * EXP=8, WIDTH=24
   * MUL
