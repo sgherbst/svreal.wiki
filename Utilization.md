@@ -1,4 +1,6 @@
-using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
+Augu 12, 2020
+Using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
+Vivado 2020.1
 
 * Fixed-point:
   * ADD (input range 10, output 20)
@@ -9,11 +11,13 @@ using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
     * LONG=25, SHORT=18
   * MUL (input range 10, output 100)
     * A, B, C @ 25 bits: 2 DSPs
-    * A @ 25, B @ 18, C @ 25: 
-    * A @ 25, B @ 19, C @ 25: 
-    * A @ 25, B @ 20, C @ 25: 
-    * A @ 26, B @ 18, C @ 25: 
-    * A @ 27, B @ 18, C @ 25: 
+    * A @ 25, B @ 18, C @ 25: 1 DSP
+    * A @ 25, B @ 19, C @ 25: 1 DSP
+    * A @ 25, B @ 20, C @ 25: 87 LUTs, 1 DSP
+    * A @ 26, B @ 18, C @ 25: 1 DSP
+    * A @ 27, B @ 18, C @ 25: 62 LUTs, 1 DSP
+    * A @ 19, B @ 19, C @ 25: 1 DSP
+    * A @ 20, B @ 20, C @ 25: 69 LUTs, 1 DSP
   * MUL_CONST
     * LONG=25, SHORT=18
 * HardFloat:
@@ -39,7 +43,7 @@ using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
   * MUL_CONST
     * EXP=8, WIDTH=24
 
-Sample experiment code (modified by hand to run each case):
+Sample code for ``ADD`` and ``MUL`` (modified by hand to run each case):
 ```verilog
 `timescale 1ns / 1ps
 //`define HARD_FLOAT
@@ -70,4 +74,8 @@ module top #(
 
     `MUL_INTO_REAL(a, b, c);
 endmodule
+```
+
+Sample code for ``ADD_CONST`` and ``MUL_CONST`` (modified by hand to run each case):
+```verilog
 ```
