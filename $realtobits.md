@@ -5,7 +5,7 @@ Using part ``xc7z020400clg-1`` (i.e., the part used on the PYNQ Z1 board)
 
 The purpose of this experiment to check that ``$realtobits`` behaves properly in synthesis when `` `HARD_FLOAT `` is defined.
 
-Expected outputs:
+The synthesis output matches the expected output (verified by examining the synthesized schematic by hand).
 ```shell
 > print(f'0b{svreal.real2recfn(4.56):033b}')
 0b010000001000100011110101110000101
