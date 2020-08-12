@@ -1,5 +1,7 @@
 Augu 12, 2020
+
 Using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
+
 Vivado 2020.1
 
 * Fixed-point:
