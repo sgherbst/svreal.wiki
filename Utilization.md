@@ -8,7 +8,7 @@ using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
   * ADD_CONST
     * LONG=25, SHORT=18
   * MUL (input range 10, output 100)
-    * A, B, C @ 25 bits: 
+    * A, B, C @ 25 bits: 2 DSPs
     * A @ 25, B @ 18, C @ 25: 
     * A @ 25, B @ 19, C @ 25: 
     * A @ 25, B @ 20, C @ 25: 
@@ -38,3 +38,36 @@ using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
     * EXP=9, WIDTH=24: 311 LUTs, 3 DSPs
   * MUL_CONST
     * EXP=8, WIDTH=24
+
+Sample experiment code (modified by hand to run each case):
+```verilog
+`timescale 1ns / 1ps
+//`define HARD_FLOAT
+//`define HARD_FLOAT_EXP_WIDTH 8
+//`define HARD_FLOAT_SIG_WIDTH 24
+`include "svreal.sv"
+
+module top #(
+    parameter integer `WIDTH_PARAM_REAL(a) = 25,
+    parameter integer `WIDTH_PARAM_REAL(b) = 18,
+    parameter integer `WIDTH_PARAM_REAL(c) = 25
+) (
+    `INPUT_REAL(a),
+    `INPUT_REAL(b),
+    `OUTPUT_REAL(c)
+);
+    localparam real `RANGE_PARAM_REAL(a) = 10;
+    localparam integer `EXPONENT_PARAM_REAL(a) = 
+        `CALC_EXP(`RANGE_PARAM_REAL(a), `WIDTH_PARAM_REAL(a));
+
+    localparam real `RANGE_PARAM_REAL(b) = 10;
+    localparam integer `EXPONENT_PARAM_REAL(b) = 
+        `CALC_EXP(`RANGE_PARAM_REAL(b), `WIDTH_PARAM_REAL(b));
+
+    localparam real `RANGE_PARAM_REAL(c) = 100;
+    localparam integer `EXPONENT_PARAM_REAL(c) = 
+        `CALC_EXP(`RANGE_PARAM_REAL(c), `WIDTH_PARAM_REAL(c));
+
+    `MUL_INTO_REAL(a, b, c);
+endmodule
+```
