@@ -21,6 +21,15 @@ using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
   * ADD_CONST
     * EXP=8, WIDTH=24
   * MUL
-    * EXP=8, WIDTH=24
+    * EXP=8, WIDTH=24: 313 LUTs, 3 DSPs
+    * EXP=8, WIDTH=23: 187 LUTs, 2 DSPs
+    * EXP=8, WIDTH=25: 348 LUTs, 3 DSPs
+    * EXP=8, WIDTH=22: 177 LUTs, 2 DSPs
+    * EXP=8, WIDTH=21: 168 LUTs, 2 DSPs
+    * EXP=8, WIDTH=20: 238 LUTs, 1 DSP
+    * EXP=8, WIDTH=19: 215 LUTs, 1 DSP
+    * EXP=8, WIDTH=18: 169 LUTs, 1 DSP
+    * EXP=7, WIDTH=24: 
+    * EXP=9, WIDTH=24: 
   * MUL_CONST
     * EXP=8, WIDTH=24
