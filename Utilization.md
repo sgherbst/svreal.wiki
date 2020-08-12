@@ -29,7 +29,7 @@ using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
     * EXP=8, WIDTH=20: 238 LUTs, 1 DSP
     * EXP=8, WIDTH=19: 215 LUTs, 1 DSP
     * EXP=8, WIDTH=18: 169 LUTs, 1 DSP
-    * EXP=7, WIDTH=24: 
-    * EXP=9, WIDTH=24: 
+    * EXP=7, WIDTH=24: 321 LUTs, 3 DSPs
+    * EXP=9, WIDTH=24: 311 LUTs, 3 DSPs
   * MUL_CONST
     * EXP=8, WIDTH=24
