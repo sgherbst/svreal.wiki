@@ -3,12 +3,12 @@ Using part ``xc7z020clg400-1`` (i.e., FPGA on the PYNQ_Z1 board)
 Vivado 2020.1
 
 * Fixed-point:
-  * ADD (input range 10, output 20)
+  * ADD (input range 10, output range 20)
     * WIDTH 25: 24 LUTs
     * WIDTH 24: 23 LUTs
     * WIDTH 26: 25 LUTs
-  * ADD_CONST
-    * LONG=25, SHORT=18
+  * ADD_CONST (input range 10, output range 20, constant is 4.56)
+    * LONG=25, SHORT=18: 11 LUTs
   * MUL (input range 10, output 100)
     * A, B, C @ 25 bits: 2 DSPs
     * A @ 25, B @ 18, C @ 25: 1 DSP
@@ -18,8 +18,8 @@ Vivado 2020.1
     * A @ 27, B @ 18, C @ 25: 62 LUTs, 1 DSP
     * A @ 19, B @ 19, C @ 25: 1 DSP
     * A @ 20, B @ 20, C @ 25: 69 LUTs, 1 DSP
-  * MUL_CONST
-    * LONG=25, SHORT=18
+  * MUL_CONST (input range 10, output range 50, constant is 4.56)
+    * LONG_WIDTH=25, SHORT_WIDTH=18: 1 DSP
 * HardFloat:
   * ADD
     * EXP=8, WIDTH=24: 492 LUTs
@@ -78,4 +78,27 @@ endmodule
 
 Sample code for ``ADD_CONST`` and ``MUL_CONST`` (modified by hand to run each case):
 ```verilog
+`timescale 1ns / 1ps
+//`define HARD_FLOAT
+//`define HARD_FLOAT_EXP_WIDTH 8
+//`define HARD_FLOAT_SIG_WIDTH 24
+`include "svreal.sv"
+
+module top #(
+    parameter integer `WIDTH_PARAM_REAL(a) = 25,
+    parameter integer `WIDTH_PARAM_REAL(b) = 25
+) (
+    `INPUT_REAL(a),
+    `OUTPUT_REAL(b)
+);
+    localparam real `RANGE_PARAM_REAL(a) = 10;
+    localparam integer `EXPONENT_PARAM_REAL(a) = 
+        `CALC_EXP(`RANGE_PARAM_REAL(a), `WIDTH_PARAM_REAL(a));
+
+    localparam real `RANGE_PARAM_REAL(b) = 20;
+    localparam integer `EXPONENT_PARAM_REAL(b) = 
+        `CALC_EXP(`RANGE_PARAM_REAL(b), `WIDTH_PARAM_REAL(b));
+
+    `ADD_CONST_INTO_REAL(4.56, a, b);
+endmodule
 ```
