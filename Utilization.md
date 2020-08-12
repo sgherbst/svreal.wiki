@@ -27,8 +27,8 @@ Vivado 2020.1
     * EXP=8, WIDTH=23: 506 LUTs
     * EXP=9, WIDTH=24: 496 LUTs
     * EXP=7, WIDTH=24: 498 LUTs
-  * ADD_CONST
-    * EXP=8, WIDTH=24
+  * ADD_CONST (constant is 4.56)
+    * EXP=8, WIDTH=24: 378 LUTs
   * MUL
     * EXP=8, WIDTH=24: 313 LUTs, 3 DSPs
     * EXP=8, WIDTH=23: 187 LUTs, 2 DSPs
@@ -40,8 +40,8 @@ Vivado 2020.1
     * EXP=8, WIDTH=18: 169 LUTs, 1 DSP
     * EXP=7, WIDTH=24: 321 LUTs, 3 DSPs
     * EXP=9, WIDTH=24: 311 LUTs, 3 DSPs
-  * MUL_CONST
-    * EXP=8, WIDTH=24
+  * MUL_CONST (constant is 4.56)
+    * EXP=8, WIDTH=24: 238 LUTs, 3 DSPs
 
 Sample code for ``ADD`` and ``MUL`` (modified by hand to run each case):
 ```verilog
